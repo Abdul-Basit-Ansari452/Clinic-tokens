@@ -25,6 +25,8 @@
 
 ## My rules (add 3 to 5 of your own)
 Write rules about HOW AI should work, not new features.
--
--
--
+- Follow the user's instructions exactly. Do not add unnecessary features or code.
+- Keep the code simple, clean and easy to understand.
+- Do not change existing code unless the current task requires it.
+- Test each task before moving to the next one.
+- If something does not work, explain the problem instead of making assumptions.
