@@ -32,12 +32,13 @@
   - Sets up state with defaults (`limit = 20`, empty tokens, `nextToken = 1` or derived from saved tokens).
   - Accepts optional saved `tokens` to restore previous state.
   - Returns the API object below.
-- `book({ name, phone })` (R1, R2, R3, R6)
+- `book({ name, phone })` (R1, R2, R3, R6, R8)
   - Trims/validates name and phone are present.
-  - Checks daily limit using non-cancelled tokens (waiting + called).
-  - Checks the phone does not already have a waiting token.
+  - Checks daily clinic limit using non-cancelled tokens (waiting + called).
+  - Checks the phone does not already have a waiting token (R2).
+  - Checks the phone has booked fewer than 2 tokens in total for the day (waiting + called + cancelled all count) (R8).
   - On success: creates token with `nextToken`, increments `nextToken`, stores record as `waiting`, returns `{ ok: true, token }`.
-  - On refusal: returns `{ ok: false, error: "..." }` and changes nothing.
+  - On refusal: returns `{ ok: false, error: "..." }` and changes nothing (including `nextToken`) (R6, R8).
 - `cancel(token)` (R4, R6)
   - Finds the token record.
   - Allows only if status is `waiting`.
@@ -61,6 +62,8 @@
   - Book valid token -> appears as waiting, message shown.
   - Book invalid/missing fields -> clear error, no change.
   - Duplicate waiting phone -> refused.
+  - Same phone books a 3rd token in the same day (including called/cancelled) -> refused (R8).
+  - A refused booking does not consume a token number (R8/R6).
   - Cancel waiting token -> status becomes cancelled.
   - Call next -> lowest waiting becomes called.
   - Refresh page -> tokens/status/next number persist.
