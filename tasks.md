@@ -2,7 +2,7 @@
 
 Write 5 to 8 tasks. Each one needs its rule numbers and a check.
 
-- [ ] Task 1 (R1, R6): Set up `logic.js` with `createClinic({ limit, tokens })` that stores state (default limit 20, tokens list, next token starting at 1) and returns `book`, `cancel`, `callNext`, `getTokens`. Implement `book({ name, phone })` to trim/validate name and phone and issue tokens starting at 1, increasing by 1; refuse invalid input with `{ ok: false, error }` and no state change. Check: run `tests.html` and confirm T1 and T2 pass.
+- [x] Task 1 (R1, R6): Set up `logic.js` with `createClinic({ limit, tokens })` that stores state (default limit 20, tokens list, next token starting at 1) and returns `book`, `cancel`, `callNext`, `getTokens`. Implement `book({ name, phone })` to trim/validate name and phone and issue tokens starting at 1, increasing by 1; refuse invalid input with `{ ok: false, error }` and no state change. Check: run `tests.html` and confirm T1 and T2 pass.
 
 - [ ] Task 2 (R2, R6): Add duplicate-phone protection in `book()`: refuse when the same phone already has a `waiting` token, but allow booking again if that phone's previous token is `called` or `cancelled`. Check: run `tests.html` and confirm T3 passes; manually verify a called/cancelled phone can book again.
 
