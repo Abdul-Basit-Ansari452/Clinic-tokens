@@ -29,17 +29,25 @@ function createClinic(options) {
     }
 
     var activeCount = 0;
+    var phoneCount = 0;
     for (var i = 0; i < tokens.length; i++) {
       if (tokens[i].status !== "cancelled") {
         activeCount += 1;
       }
-      if (tokens[i].phone === phone && tokens[i].status === "waiting") {
-        return { ok: false, error: "This phone number already has a waiting token." };
+      if (tokens[i].phone === phone) {
+        phoneCount += 1;
+        if (tokens[i].status === "waiting") {
+          return { ok: false, error: "This phone number already has a waiting token." };
+        }
       }
     }
 
     if (activeCount >= limit) {
       return { ok: false, error: "Daily limit reached. No more tokens can be issued today." };
+    }
+
+    if (phoneCount >= 2) {
+      return { ok: false, error: "This phone number has already booked 2 tokens today." };
     }
 
     var tokenNumber = nextToken;

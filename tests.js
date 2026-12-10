@@ -29,4 +29,9 @@ test("T8 (R6) Nobody waiting gives a clear message", () => {
 });
 
 // MY TESTS (write these after the client change)
-// test("T9 (R8) ...", () => { ... });
+test("T9 (R8) After cancelling token 1, the same phone can book again and gets token 2", () => {
+  const c = createClinic({ limit: 20 }); accepted(c.book(p(1)), "Booking 1"); accepted(c.cancel(1)); const r = c.book(p(1)); accepted(r, "Booking again"); equal(r.token, 2, "Token");
+});
+test("T10 (R8) A phone cannot book a third time in one day, and a refused booking does not use a token number", () => {
+  const c = createClinic({ limit: 20 }); accepted(c.book(p(1)), "Booking 1"); accepted(c.cancel(1)); accepted(c.book(p(1)), "Booking 2"); accepted(c.cancel(2)); refused(c.book(p(1)), "Third booking by same phone"); const r = c.book(p(2)); accepted(r, "Booking by phone B"); equal(r.token, 3, "Token");
+});
