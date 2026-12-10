@@ -28,10 +28,18 @@ function createClinic(options) {
       return { ok: false, error: "Name and phone number are required." };
     }
 
+    var activeCount = 0;
     for (var i = 0; i < tokens.length; i++) {
+      if (tokens[i].status !== "cancelled") {
+        activeCount += 1;
+      }
       if (tokens[i].phone === phone && tokens[i].status === "waiting") {
         return { ok: false, error: "This phone number already has a waiting token." };
       }
+    }
+
+    if (activeCount >= limit) {
+      return { ok: false, error: "Daily limit reached. No more tokens can be issued today." };
     }
 
     var tokenNumber = nextToken;
@@ -47,7 +55,24 @@ function createClinic(options) {
   }
 
   function cancel(token) {
-    return { ok: false, error: "Cancel is not available yet." };
+    var found = null;
+    for (var i = 0; i < tokens.length; i++) {
+      if (tokens[i].token === token) {
+        found = tokens[i];
+        break;
+      }
+    }
+
+    if (!found) {
+      return { ok: false, error: "Token not found." };
+    }
+
+    if (found.status !== "waiting") {
+      return { ok: false, error: "Only a waiting token can be cancelled." };
+    }
+
+    found.status = "cancelled";
+    return { ok: true };
   }
 
   function callNext() {

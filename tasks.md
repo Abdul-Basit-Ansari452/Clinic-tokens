@@ -6,7 +6,7 @@ Write 5 to 8 tasks. Each one needs its rule numbers and a check.
 
 - [x] Task 2 (R2, R6): Add duplicate-phone protection in `book()`: refuse when the same phone already has a `waiting` token, but allow booking again if that phone's previous token is `called` or `cancelled`. Check: run `tests.html` and confirm T3 passes; manually verify a called/cancelled phone can book again.
 
-- [ ] Task 3 (R3, R4, R6): Enforce the daily limit (default 20; count `waiting` + `called`, do not count `cancelled`) in `book()`. Implement `cancel(token)` so only a `waiting` token can be cancelled (mark `cancelled`, never reuse its number) and refusals leave state unchanged. Check: run `tests.html` and confirm T4, T5, and T6 pass.
+- [x] Task 3 (R3, R4, R6): Enforce the daily limit (default 20; count `waiting` + `called`, do not count `cancelled`) in `book()`. Implement `cancel(token)` so only a `waiting` token can be cancelled (mark `cancelled`, never reuse its number) and refusals leave state unchanged. Check: run `tests.html` and confirm T4, T5, and T6 pass.
 
 - [ ] Task 4 (R5, R6): Implement `callNext()` to pick the lowest waiting token number, mark it `called`, and return it. If nobody is waiting, return a clear `{ ok: false, error }` and change nothing. Check: run `tests.html` and confirm T7 and T8 pass; confirm all given T1-T8 still pass.
 
