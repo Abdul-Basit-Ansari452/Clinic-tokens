@@ -76,7 +76,21 @@ function createClinic(options) {
   }
 
   function callNext() {
-    return { ok: false, error: "No one is waiting." };
+    var next = null;
+    for (var i = 0; i < tokens.length; i++) {
+      if (tokens[i].status === "waiting") {
+        if (next === null || tokens[i].token < next.token) {
+          next = tokens[i];
+        }
+      }
+    }
+
+    if (!next) {
+      return { ok: false, error: "No one is waiting." };
+    }
+
+    next.status = "called";
+    return { ok: true, token: next.token };
   }
 
   function getTokens() {
