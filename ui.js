@@ -109,18 +109,56 @@
     }
   }
 
-  // Task 5: UI structure + load/save/restore wiring. Action handlers are connected in Task 6.
   form.addEventListener("submit", function (event) {
     event.preventDefault();
-    showMessage("Booking action will be connected in Task 6.", true);
+    var result = clinic.book({
+      name: nameInput.value,
+      phone: phoneInput.value
+    });
+
+    if (result.ok) {
+      saveData();
+      renderTokens();
+      showMessage("Token #" + result.token + " booked.", false);
+      form.reset();
+      nameInput.focus();
+    } else {
+      showMessage(result.error, true);
+    }
   });
 
   callNextBtn.addEventListener("click", function () {
-    showMessage("Call-next action will be connected in Task 6.", true);
+    var result = clinic.callNext();
+
+    if (result.ok) {
+      saveData();
+      renderTokens();
+      showMessage("Now calling token #" + result.token + ".", false);
+    } else {
+      showMessage(result.error, true);
+    }
   });
 
   cancelBtn.addEventListener("click", function () {
-    showMessage("Cancel action will be connected in Task 6.", true);
+    var raw = cancelInput.value.trim();
+    var tokenNumber = Number(raw);
+
+    if (!raw || !Number.isInteger(tokenNumber)) {
+      showMessage("Enter a valid token number to cancel.", true);
+      return;
+    }
+
+    var result = clinic.cancel(tokenNumber);
+
+    if (result.ok) {
+      saveData();
+      renderTokens();
+      showMessage("Token #" + tokenNumber + " cancelled.", false);
+      cancelInput.value = "";
+      cancelInput.focus();
+    } else {
+      showMessage(result.error, true);
+    }
   });
 
   renderTokens();
