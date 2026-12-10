@@ -28,6 +28,12 @@ function createClinic(options) {
       return { ok: false, error: "Name and phone number are required." };
     }
 
+    for (var i = 0; i < tokens.length; i++) {
+      if (tokens[i].phone === phone && tokens[i].status === "waiting") {
+        return { ok: false, error: "This phone number already has a waiting token." };
+      }
+    }
+
     var tokenNumber = nextToken;
     nextToken += 1;
     tokens.push({
