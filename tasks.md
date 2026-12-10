@@ -10,7 +10,7 @@ Write 5 to 8 tasks. Each one needs its rule numbers and a check.
 
 - [x] Task 4 (R5, R6): Implement `callNext()` to pick the lowest waiting token number, mark it `called`, and return it. If nobody is waiting, return a clear `{ ok: false, error }` and change nothing. Check: run `tests.html` and confirm T7 and T8 pass; confirm all given T1-T8 still pass.
 
-- [ ] Task 5 (R7): Build the `index.html` page structure (booking form for name/phone, call-next button, message area, token list area) and create `ui.js`. Wire `ui.js` to load/save clinic data in `localStorage` (`{ limit, nextToken, tokens }`) and restore it on page load by passing saved data into `createClinic(...)`. Check: book/cancel/call a few tokens, refresh the page, and confirm data and next token number are preserved.
+- [x] Task 5 (R7): Build the `index.html` page structure (booking form for name/phone, call-next button, message area, token list area) and create `ui.js`. Wire `ui.js` to load/save clinic data in `localStorage` (`{ limit, nextToken, tokens }`) and restore it on page load by passing saved data into `createClinic(...)`. Check: book/cancel/call a few tokens, refresh the page, and confirm data and next token number are preserved.
 
 - [ ] Task 6 (R1-R7): Connect UI actions in `ui.js` to logic functions: book form submits to `book()`, cancel action calls `cancel()`, call-next calls `callNext()`. After each successful change save to localStorage and re-render. On refusal show the clear error message; on success show a clear confirmation. Check: manually test all main flows and edge cases (missing fields, duplicate waiting phone, limit reached, cancel non-waiting/missing, call next when none waiting).
 
